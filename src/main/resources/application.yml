@@ -1,0 +1,55 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: campus-secondhand-analytics
+
+  # ============ 默认数据源：H2 文件库（无需安装数据库，首次启动自动建表+生成样本数据） ============
+  datasource:
+    url: jdbc:h2:file:./data/secondhand;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          batch_size: 100
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+# ============ 业务参数 ============
+app:
+  data:
+    # 首次启动生成的商品数量（交易记录约为其 65%）
+    init-goods: 2400
+    # 数据库为空时是否自动生成模拟数据
+    auto-generate: true
+
+logging:
+  level:
+    root: INFO
+    com.campus.secondhand: INFO
