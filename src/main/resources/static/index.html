@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园二手交易数据分析与可视化系统</title>
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+    <!-- ==================== 侧边栏 ==================== -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="logo">♻</div>
+            <div class="brand-text">
+                <h1>校园二手交易</h1>
+                <p>数据分析与可视化平台</p>
+            </div>
+        </div>
+
+        <nav class="nav" id="nav">
+            <button class="nav-item active" data-view="overview"><i>◈</i><span>数据总览</span></button>
+            <button class="nav-item" data-view="category"><i>▤</i><span>品类分析</span></button>
+            <button class="nav-item" data-view="price"><i>◐</i><span>价格分析</span></button>
+            <button class="nav-item" data-view="time"><i>◔</i><span>时间分析</span></button>
+            <button class="nav-item" data-view="campus"><i>◎</i><span>校区分布</span></button>
+            <button class="nav-item" data-view="detail"><i>☰</i><span>商品明细</span></button>
+            <button class="nav-item" data-view="data"><i>⚙</i><span>数据管理</span></button>
+        </nav>
+
+        <div class="side-foot">
+            <div class="live"><span class="dot"></span>系统运行中</div>
+            <div class="meta-line">数据源：H2 内嵌数据库</div>
+            <div class="meta-line">Spring Boot 3.3 · Java 21</div>
+        </div>
+    </aside>
+
+    <!-- ==================== 主区域 ==================== -->
+    <main class="main">
+        <header class="topbar">
+            <div class="title-box">
+                <h2 id="viewTitle">数据总览</h2>
+                <p id="viewDesc">校园二手交易核心指标与整体趋势</p>
+            </div>
+            <div class="top-actions">
+                <span class="pill" id="dataRange">统计区间：近 18 个月</span>
+                <button class="btn ghost" id="refreshBtn">↻ 刷新</button>
+            </div>
+        </header>
+
+        <div class="views" id="views">
+
+            <!-- ---------- 数据总览 ---------- -->
+            <section class="view active" id="view-overview">
+                <div class="kpi-row" id="kpiRow"></div>
+
+                <div class="card c8">
+                    <div class="card-head">
+                        <h3>成交趋势</h3><span class="hint">近 18 个月成交量与成交额</span>
+                    </div>
+                    <div class="chart" id="chartTrend"></div>
+                </div>
+
+                <div class="card c4">
+                    <div class="card-head"><h3>品类成交占比</h3><span class="hint">按订单数</span></div>
+                    <div class="chart" id="chartCategoryPie"></div>
+                </div>
+
+                <div class="card c4">
+                    <div class="card-head"><h3>校区成交排行</h3><span class="hint">按订单数</span></div>
+                    <div class="chart" id="chartCampusBar"></div>
+                </div>
+
+                <div class="card c4">
+                    <div class="card-head"><h3>交易方式构成</h3><span class="hint">面交为主</span></div>
+                    <div class="chart" id="chartMethod"></div>
+                </div>
+
+                <div class="card c4">
+                    <div class="card-head"><h3>成交周期分布</h3><span class="hint">发布 → 成交</span></div>
+                    <div class="chart" id="chartDealDays"></div>
+                </div>
+
+                <div class="card c12">
+                    <div class="card-head"><h3>自动洞察</h3><span class="hint">基于当前数据实时计算</span></div>
+                    <div class="insight-grid" id="insightGrid"></div>
+                </div>
+            </section>
+
+            <!-- ---------- 品类分析 ---------- -->
+            <section class="view" id="view-category">
+                <div class="card c8">
+                    <div class="card-head"><h3>品类成交额与成交量</h3><span class="hint">双轴对比</span></div>
+                    <div class="chart" id="chartCatAmount"></div>
+                </div>
+
+                <div class="card c4">
+                    <div class="card-head"><h3>品类折扣率</h3><span class="hint">成交价 / 原价</span></div>
+                    <div class="chart" id="chartDiscountByCat"></div>
+                </div>
+
+                <div class="card c6">
+                    <div class="card-head"><h3>供需对比</h3><span class="hint">挂牌量 vs 成交量</span></div>
+                    <div class="chart" id="chartSupplyDemand"></div>
+                </div>
+
+                <div class="card c6">
+                    <div class="card-head"><h3>品类 × 成色结构</h3><span class="hint">商品数量堆叠</span></div>
+                    <div class="chart" id="chartConditionStack"></div>
+                </div>
+            </section>
+
+            <!-- ---------- 价格分析 ---------- -->
+            <section class="view" id="view-price">
+                <div class="card c7">
+                    <div class="card-head"><h3>成交价区间分布</h3><span class="hint">订单数</span></div>
+                    <div class="chart" id="chartPriceDist"></div>
+                </div>
+
+                <div class="card c5">
+                    <div class="card-head"><h3>折扣率分布</h3><span class="hint">成交价相对原价</span></div>
+                    <div class="chart" id="chartDiscountDist"></div>
+                </div>
+
+                <div class="card c12">
+                    <div class="card-head"><h3>各品类成交价箱线图</h3><span class="hint">最小值 / 下四分位 / 中位数 / 上四分位 / 最大值</span></div>
+                    <div class="chart tall" id="chartPriceBox"></div>
+                </div>
+
+                <div class="card c12">
+                    <div class="card-head"><h3>挂牌价与成交价关系</h3><span class="hint">每个点代表一笔交易，虚线为等值线</span></div>
+                    <div class="chart" id="chartScatter"></div>
+                </div>
+            </section>
+
+            <!-- ---------- 时间分析 ---------- -->
+            <section class="view" id="view-time">
+                <div class="card c12">
+                    <div class="card-head"><h3>成交时段热力图</h3><span class="hint">星期 × 小时</span></div>
+                    <div class="chart tall" id="chartHeatmap"></div>
+                </div>
+
+                <div class="card c6">
+                    <div class="card-head"><h3>24 小时成交分布</h3><span class="hint">午间与晚间为高峰</span></div>
+                    <div class="chart" id="chartHour"></div>
+                </div>
+
+                <div class="card c6">
+                    <div class="card-head"><h3>月度成交量</h3><span class="hint">开学季 / 毕业季走高</span></div>
+                    <div class="chart" id="chartMonthlyBar"></div>
+                </div>
+            </section>
+
+            <!-- ---------- 校区分布 ---------- -->
+            <section class="view" id="view-campus">
+                <div class="card c5">
+                    <div class="card-head"><h3>校区成交额</h3><span class="hint">单位：元</span></div>
+                    <div class="chart" id="chartCampusGmv"></div>
+                </div>
+
+                <div class="card c7">
+                    <div class="card-head"><h3>校区 × 品类热力</h3><span class="hint">成交订单数</span></div>
+                    <div class="chart" id="chartCampusHeat"></div>
+                </div>
+
+                <div class="card c7">
+                    <div class="card-head"><h3>面交地点 TOP10</h3><span class="hint">热门交易点位</span></div>
+                    <div class="chart" id="chartLocation"></div>
+                </div>
+
+                <div class="card c5">
+                    <div class="card-head"><h3>买家评价分布</h3><span class="hint">星级评分</span></div>
+                    <div class="chart" id="chartRating"></div>
+                </div>
+            </section>
+
+            <!-- ---------- 商品明细 ---------- -->
+            <section class="view" id="view-detail">
+                <div class="card c12">
+                    <div class="filter-bar">
+                        <input type="text" id="fKeyword" placeholder="搜索商品标题 / 卖家">
+                        <select id="fCategory"><option value="">全部品类</option></select>
+                        <select id="fCampus"><option value="">全部校区</option></select>
+                        <select id="fStatus"><option value="">全部状态</option></select>
+                        <button class="btn" id="searchBtn">查询</button>
+                        <button class="btn ghost" id="resetBtn">重置</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                            <tr>
+                                <th>ID</th><th>商品标题</th><th>品类</th><th>成色</th><th>校区</th>
+                                <th class="num">原价</th><th class="num">挂牌价</th><th>状态</th><th>发布时间</th><th class="num">浏览</th>
+                            </tr>
+                            </thead>
+                            <tbody id="goodsBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="pager">
+                        <span id="pageInfo">共 0 条</span>
+                        <div class="pager-btns">
+                            <button class="btn ghost" id="prevPage">上一页</button>
+                            <button class="btn ghost" id="nextPage">下一页</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ---------- 数据管理 ---------- -->
+            <section class="view" id="view-data">
+                <div class="card c6">
+                    <div class="card-head"><h3>模拟数据生成</h3><span class="hint">按校园交易规律生成</span></div>
+                    <div class="pad">
+                        <label class="field-label">商品数量（50 ~ 50000）</label>
+                        <input type="number" id="genCount" value="2400" min="50" max="50000">
+                        <p class="tip">生成规则：开学季与毕业季成交高峰、午晚时段活跃、成交价按成色折扣、面交占比最高。</p>
+                        <button class="btn" id="genBtn">重新生成数据</button>
+                        <button class="btn danger ghost" id="clearBtn">清空全部数据</button>
+                    </div>
+                </div>
+
+                <div class="card c6">
+                    <div class="card-head"><h3>CSV 数据导入 / 导出</h3><span class="hint">支持 UTF-8 / GBK</span></div>
+                    <div class="pad">
+                        <label class="field-label">选择 CSV 文件</label>
+                        <input type="file" id="csvFile" accept=".csv,text/csv">
+                        <p class="tip">表头需包含「标题」列，可选：品类、原价、挂牌价、成色、校区、卖家、发布时间、状态、浏览量。</p>
+                        <button class="btn" id="importBtn">导入数据</button>
+                        <a class="btn ghost" href="/api/data/template">下载模板</a>
+                        <a class="btn ghost" href="/api/data/export">导出全部商品</a>
+                    </div>
+                </div>
+
+                <div class="card c12">
+                    <div class="card-head"><h3>操作日志</h3><span class="hint">最近一次操作结果</span></div>
+                    <div class="pad"><pre class="log" id="opLog">等待操作…</pre></div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="lib/echarts.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
