@@ -263,7 +263,7 @@ IDEA 中设置 `Help → Edit Custom VM Options` 添加 `-Dfile.encoding=UTF-8`�
 
 本项目已初始化本地 Git 仓库，提交历史按四周实训阶段组织，共 20 次提交，提交信息采用 `type: 描述` 规范（`feat` / `fix` / `style` / `docs` / `chore`）。
 
-**远程仓库地址**：（推送后填写，例如 `https://gitee.com/你的账号/campus-secondhand-analytics`）
+**远程仓库地址**：https://gitee.com/你的账号/campus-secondhand-analytics（占位，推送后替换为真实地址）
 
 **推送步骤**：
 
