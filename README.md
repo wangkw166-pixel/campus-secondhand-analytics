@@ -259,7 +259,34 @@ IDEA 中设置 `Help → Edit Custom VM Options` 添加 `-Dfile.encoding=UTF-8`�
 
 ---
 
-## 十、可扩展方向
+## 十、Git 仓库与源码托管
+
+本项目已初始化本地 Git 仓库，提交历史按四周实训阶段组织，共 20 次提交，提交信息采用 `type: 描述` 规范（`feat` / `fix` / `style` / `docs` / `chore`）。
+
+**远程仓库地址**：（推送后填写，例如 `https://gitee.com/你的账号/campus-secondhand-analytics`）
+
+**推送步骤**：
+
+1. 在 Gitee 或 GitHub 创建一个**空仓库**（不要勾选 README、.gitignore、许可证初始化）；
+2. 双击项目根目录的 `push-to-remote.bat`，粘贴仓库地址后回车，脚本会自动配置 `origin` 并推送全部提交；
+3. 推送成功后把仓库地址回填到本文件及任务书、实训报告。
+
+详细图文步骤、Token 说明与手动推送命令见 `docs/仓库推送操作说明.md`。
+
+**本地常用命令**：
+
+```bash
+git log --oneline --reverse          # 查看完整提交历史
+git status                           # 查看工作区状态
+git remote -v                        # 查看远程仓库
+git push -u origin master            # 推送到远程
+```
+
+源码压缩包：`campus-secondhand-analytics-源码.zip`（含全部已跟踪文件，便于离线提交）。
+
+---
+
+## 十一、可扩展方向
 
 - 接入真实交易数据（爬虫 / 开放接口 / 校园平台导出 CSV）；
 - 增加用户行为分析（浏览-收藏-成交漏斗、商品生命周期）；
